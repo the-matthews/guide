@@ -4,7 +4,7 @@
   "description": "What's on at the Matthews Opera House & Arts Center in Spearfish, South Dakota: tonight, this weekend and the months ahead, straight from our calendar.",
   "start_url": "./",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
