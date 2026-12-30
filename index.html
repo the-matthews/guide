@@ -696,6 +696,31 @@ ol, ul { list-style: none; padding: 0; }
 #membership [role=status]:empty { display:none; }
 #membership[aria-busy=true] button { cursor:wait; }
 
+#membership .visit-prompt, #membership .visit-progress { padding:12px 0; border-bottom:1px solid var(--rule); margin-bottom:14px; }
+.visit-prompt .title { margin:4px 0; color:var(--indigo); }
+.visit-prompt button { margin:4px 6px 4px 0; }
+.visit-progress li { margin:10px 0; }
+#visit-poster { width:min(94vw,580px); margin:auto; max-height:92dvh; overflow:auto; border:1px solid var(--indigo); color:var(--ink); padding:20px; }
+#visit-poster::backdrop { background:var(--ink); opacity:.55; }
+#visit-poster form { text-align:right; }
+#visit-poster select { display:block; font:inherit; width:100%; padding:10px; margin:4px 0 12px; background:var(--paper); color:var(--ink); border:1px solid var(--rule); }
+#visit-poster p { margin:10px 0; }
+#visit-poster article { text-align:center; border-top:1px solid var(--rule); padding:12px 0; overflow-wrap:anywhere; }
+#visit-poster h2 { font:900 2em/1.1 var(--f-display); color:var(--indigo); margin:12px auto; }
+#visit-poster svg { width:min(100%,320px); height:auto; display:block; margin:0 auto; }
+#stamp-celebration { position:fixed; top:32%; left:50%; transform:translateX(-50%); background:var(--paper); border:2px solid var(--indigo); color:var(--indigo); text-align:center; padding:24px 16px; width:min(88vw,370px); z-index:500; pointer-events:none; }
+#stamp-celebration strong { display:block; font:900 23px/1.25 var(--f-display); margin:8px auto; }
+#stamp-celebration i { position:absolute; width:5px; height:10px; top:30%; left:50%; background:var(--indigo); }
+#stamp-celebration i:nth-child(3n) { background:var(--green); }
+#stamp-celebration i:nth-child(3n+1) { background:var(--violet); }
+@media print {
+  body:has(#visit-poster[open]) > :not(#visit-poster), #visit-poster > :not(article) { display:none!important; }
+  #visit-poster[open] { position:static; display:block; margin:0; width:100%; max-width:none; max-height:none; border:0; overflow:visible; padding:0; }
+  #visit-poster::backdrop { background:transparent; }
+  #visit-poster article { border:0; font-size:17pt; break-inside:avoid; }
+  #visit-poster svg { width:4.6in; }
+}
+
 </style>
 </head>
 <body>
@@ -900,11 +925,13 @@ ol, ul { list-style: none; padding: 0; }
   <p id="invite-status" role="status"></p>
   <textarea id="invite-manual" readonly hidden rows="6" aria-label="Invitation to copy"></textarea>
 </dialog>
+<dialog id="visit-poster" aria-label="Passport lobby sign"></dialog>
+<div id="stamp-celebration" class="earned" role="status" aria-live="polite" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="shell noscript">The Guide needs JavaScript. Everything in it is also on our calendar at matthewsopera.com/events.</p></noscript>
 
 <script>
-window.GUIDE={"analytics":"https://matthews-guide-analytics.matthews-opera-house.workers.dev/count","built":"2026-12-30T00:49:02.101Z","feed":"https://www.matthewsopera.com/wp-json/tribe/events/v1/events","events":[{"id":8796,"key":"dakota-life-greetings-from-spearfish-community-screening","title":"Dakota Life: Greetings from Spearfish Community Screening","url":"https://www.matthewsopera.com/event/dakota-life-greetings-from-spearfish-community-screening/","start":1799370000000,"end":1799373600000,"from":{"key":"2027-01-07","y":2027,"m":1,"d":7,"H":18,"M":0},"to":{"key":"2027-01-07","y":2027,"m":1,"d":7,"H":19,"M":0},"allDay":false,"categories":[{"slug":"film","name":"Film"}],"price":"Free","ticket":{"url":"https://www.matthewsopera.com/event/dakota-life-greetings-from-spearfish-community-screening/","from":"page","status":""},"blurb":"See the Spearfish episode of SDPB’s Dakota Life a week before it airs. Free community screening with refreshments, Thursday, January 7, 6 p.m. Doors at 5:30.","image":{"w":1920,"h":1080,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/dakota-life-greetings-from-spearfish-1920x1080-1-768x432.png","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/dakota-life-greetings-from-spearfish-1920x1080-1-300x169.png 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/dakota-life-greetings-from-spearfish-1920x1080-1-768x432.png 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/dakota-life-greetings-from-spearfish-1920x1080-1-1024x576.png 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/dakota-life-greetings-from-spearfish-1920x1080-1-1536x864.png 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/dakota-life-greetings-from-spearfish-1920x1080-1.png 1920w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8703,"key":"jamuary-lena-marie-schiffer-and-the-house-of-sky","title":"JAMuary – Lena Marie Schiffer and The House of Sky","url":"https://www.matthewsopera.com/event/jamuary-lena-marie-schiffer-and-the-house-of-sky/","start":1799460000000,"end":1799469000000,"from":{"key":"2027-01-08","y":2027,"m":1,"d":8,"H":19,"M":0},"to":{"key":"2027-01-08","y":2027,"m":1,"d":8,"H":21,"M":30},"allDay":false,"categories":[{"slug":"music","name":"Music"}],"price":"$15 – $20","ticket":{"url":"https://www.eventbrite.com/e/jamuary-lena-marie-schiffer-and-the-house-of-sky-tickets-2005644106513?aff=guide","from":"website","status":""},"blurb":"Lena Marie Schiffer and The House of Sky play JAMuary at The Matthews on Friday, January 8. Doors at 6:30 PM, music from 7:00 to 9:30 PM, $15 advance / $20 door.","image":{"w":1920,"h":1080,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan08-lena-marie-schiffer-web-1920x1080-1-768x432.webp","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan08-lena-marie-schiffer-web-1920x1080-1-300x169.webp 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan08-lena-marie-schiffer-web-1920x1080-1-768x432.webp 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan08-lena-marie-schiffer-web-1920x1080-1-1024x576.webp 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan08-lena-marie-schiffer-web-1920x1080-1-1536x864.webp 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan08-lena-marie-schiffer-web-1920x1080-1.webp 1920w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8723,"key":"self-care-sunday-sound-bath-meditation-series-4","title":"Self-Care Sunday: Sound Bath Meditation Series","url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-4/","start":1799629200000,"end":1799632800000,"from":{"key":"2027-01-10","y":2027,"m":1,"d":10,"H":18,"M":0},"to":{"key":"2027-01-10","y":2027,"m":1,"d":10,"H":19,"M":0},"allDay":false,"categories":[{"slug":"special-events","name":"Special Events"},{"slug":"workshops","name":"Workshops"}],"price":"$15","ticket":{"url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-4/","from":"page","status":""},"blurb":"We are pleased to bring a beautiful Self-Care Series of intentional and meaningful collaboration to support the community. The Matthews Opera House, CAT Scratch Studios and Creative Explorations Nonprofit invite you to join us for restful sound meditations throughout the school year and into April.","image":{"w":1200,"h":630,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-300x158.png 300w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png 768w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-1024x538.png 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3.png 1200w"},"venue":null},{"id":8705,"key":"jamuary-betty-get-down-buckskin-cult","title":"JAMuary – Betty Get Down + Buckskin Cult","url":"https://www.matthewsopera.com/event/jamuary-betty-get-down-buckskin-cult/","start":1800064800000,"end":1800073800000,"from":{"key":"2027-01-15","y":2027,"m":1,"d":15,"H":19,"M":0},"to":{"key":"2027-01-15","y":2027,"m":1,"d":15,"H":21,"M":30},"allDay":false,"categories":[{"slug":"music","name":"Music"}],"price":"$15 – $20","ticket":{"url":"https://www.eventbrite.com/e/jamuary-betty-get-down-buckskin-cult-tickets-2005645162672?aff=guide","from":"website","status":""},"blurb":"Betty Get Down plays JAMuary at The Matthews on Friday, January 15, with Buckskin Cult opening. Doors at 6:30 PM, music from 7:00 to 9:30 PM, $15 advance / $20 door.","image":{"w":1920,"h":1080,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan15-betty-get-down-buckskin-cult-web-1920x1080-1-768x432.webp","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan15-betty-get-down-buckskin-cult-web-1920x1080-1-300x169.webp 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan15-betty-get-down-buckskin-cult-web-1920x1080-1-768x432.webp 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan15-betty-get-down-buckskin-cult-web-1920x1080-1-1024x576.webp 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan15-betty-get-down-buckskin-cult-web-1920x1080-1-1536x864.webp 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan15-betty-get-down-buckskin-cult-web-1920x1080-1.webp 1920w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8711,"key":"fulton-chamber-players-at-the-matthews","title":"Fulton Chamber Players at The Matthews","url":"https://www.matthewsopera.com/event/fulton-chamber-players-at-the-matthews/","start":1800151200000,"end":1800158400000,"from":{"key":"2027-01-16","y":2027,"m":1,"d":16,"H":19,"M":0},"to":{"key":"2027-01-16","y":2027,"m":1,"d":16,"H":21,"M":0},"allDay":false,"categories":[{"slug":"music","name":"Music"}],"price":"$35","ticket":{"url":"https://www.eventbrite.com/e/fulton-chamber-players-at-the-matthews-tickets-2005731561092?aff=guide","from":"website","status":""},"blurb":"An evening of violin and piano with Addison Teng and AiTong Zhang. Saturday, January 16, 2027. Doors at 6:30 PM, concert from 7:00 to 9:00 PM. Tickets $35.","image":{"w":2400,"h":1350,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1-768x432.png","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1-300x169.png 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1-768x432.png 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1-1024x576.png 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1-1536x864.png 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1-2048x1152.png 2048w, https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1.png 2400w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8808,"key":"backcountry-film-festival-soup-feed-2027","title":"Backcountry Film Festival & Soup Feed","url":"https://www.matthewsopera.com/event/backcountry-film-festival-soup-feed-2027/","start":1800576000000,"end":1800586800000,"from":{"key":"2027-01-21","y":2027,"m":1,"d":21,"H":17,"M":0},"to":{"key":"2027-01-21","y":2027,"m":1,"d":21,"H":20,"M":0},"allDay":false,"categories":[{"slug":"film","name":"Film"}],"price":"$10 – $20","ticket":{"url":"https://www.eventbrite.com/e/backcountry-film-festival-soup-feed-tickets-2007771128493?aff=guide","from":"website","status":""},"blurb":"Hosted by Chinook Days and The Matthews with Winter Wildlands Alliance. Thu, Jan 21, 2027: 5 PM happy hour and unlimited soup, 6 PM films. $20 GA, $10 kids 12 and under.","image":{"w":2400,"h":1350,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1-768x432.jpg","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1-300x169.jpg 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1-768x432.jpg 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1-1024x576.jpg 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1-1536x864.jpg 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1-2048x1152.jpg 2048w, https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1.jpg 2400w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8707,"key":"jamuary-cousin-curtiss","title":"JAMuary – Cousin Curtiss","url":"https://www.matthewsopera.com/event/jamuary-cousin-curtiss/","start":1800669600000,"end":1800678600000,"from":{"key":"2027-01-22","y":2027,"m":1,"d":22,"H":19,"M":0},"to":{"key":"2027-01-22","y":2027,"m":1,"d":22,"H":21,"M":30},"allDay":false,"categories":[{"slug":"music","name":"Music"}],"price":"$15 – $20","ticket":{"url":"https://www.eventbrite.com/e/jamuary-cousin-curtiss-tickets-2005645225861?aff=guide","from":"website","status":""},"blurb":"Cousin Curtiss plays JAMuary at The Matthews on Friday, January 22, on acoustic guitar, harmonica, and kick drum. Doors at 6:30 PM, music from 7:00 to 9:30 PM, $15 advance / $20 door.","image":{"w":1920,"h":1080,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan22-cousin-curtiss-web-1920x1080-1-768x432.webp","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan22-cousin-curtiss-web-1920x1080-1-300x169.webp 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan22-cousin-curtiss-web-1920x1080-1-768x432.webp 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan22-cousin-curtiss-web-1920x1080-1-1024x576.webp 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan22-cousin-curtiss-web-1920x1080-1-1536x864.webp 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan22-cousin-curtiss-web-1920x1080-1.webp 1920w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8709,"key":"jamuary-stillhouse-junkies","title":"JAMuary – Stillhouse Junkies","url":"https://www.matthewsopera.com/event/jamuary-stillhouse-junkies/","start":1801274400000,"end":1801283400000,"from":{"key":"2027-01-29","y":2027,"m":1,"d":29,"H":19,"M":0},"to":{"key":"2027-01-29","y":2027,"m":1,"d":29,"H":21,"M":30},"allDay":false,"categories":[{"slug":"music","name":"Music"}],"price":"$15 – $20","ticket":{"url":"https://www.eventbrite.com/e/jamuary-stillhouse-junkies-tickets-2005645260966?aff=guide","from":"website","status":""},"blurb":"Stillhouse Junkies play JAMuary at The Matthews on Friday, January 29. Doors at 6:30 PM, music from 7:00 to 9:30 PM, $15 advance / $20 door.","image":{"w":1920,"h":1080,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan29-stillhouse-junkies-web-1920x1080-1-768x432.webp","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan29-stillhouse-junkies-web-1920x1080-1-300x169.webp 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan29-stillhouse-junkies-web-1920x1080-1-768x432.webp 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan29-stillhouse-junkies-web-1920x1080-1-1024x576.webp 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan29-stillhouse-junkies-web-1920x1080-1-1536x864.webp 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan29-stillhouse-junkies-web-1920x1080-1.webp 1920w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8725,"key":"self-care-sunday-sound-bath-meditation-series-5","title":"Self-Care Sunday: Sound Bath Meditation Series","url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-5/","start":1802653200000,"end":1802656800000,"from":{"key":"2027-02-14","y":2027,"m":2,"d":14,"H":18,"M":0},"to":{"key":"2027-02-14","y":2027,"m":2,"d":14,"H":19,"M":0},"allDay":false,"categories":[{"slug":"special-events","name":"Special Events"},{"slug":"workshops","name":"Workshops"}],"price":"$15","ticket":{"url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-5/","from":"page","status":""},"blurb":"We are pleased to bring a beautiful Self-Care Series of intentional and meaningful collaboration to support the community. The Matthews Opera House, CAT Scratch Studios and Creative Explorations Nonprofit invite you to join us for restful sound meditations throughout the school year and into April.","image":{"w":1200,"h":630,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-300x158.png 300w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png 768w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-1024x538.png 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3.png 1200w"},"venue":null},{"id":8727,"key":"self-care-sunday-sound-bath-meditation-series-6","title":"Self-Care Sunday: Sound Bath Meditation Series","url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-6/","start":1805068800000,"end":1805072400000,"from":{"key":"2027-03-14","y":2027,"m":3,"d":14,"H":18,"M":0},"to":{"key":"2027-03-14","y":2027,"m":3,"d":14,"H":19,"M":0},"allDay":false,"categories":[{"slug":"special-events","name":"Special Events"},{"slug":"workshops","name":"Workshops"}],"price":"$15","ticket":{"url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-6/","from":"page","status":""},"blurb":"We are pleased to bring a beautiful Self-Care Series of intentional and meaningful collaboration to support the community. The Matthews Opera House, CAT Scratch Studios and Creative Explorations Nonprofit invite you to join us for restful sound meditations throughout the school year and into April.","image":{"w":1200,"h":630,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-300x158.png 300w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png 768w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-1024x538.png 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3.png 1200w"},"venue":null},{"id":8729,"key":"self-care-sunday-sound-bath-meditation-series-7","title":"Self-Care Sunday: Sound Bath Meditation Series","url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-7/","start":1807488000000,"end":1807491600000,"from":{"key":"2027-04-11","y":2027,"m":4,"d":11,"H":18,"M":0},"to":{"key":"2027-04-11","y":2027,"m":4,"d":11,"H":19,"M":0},"allDay":false,"categories":[{"slug":"special-events","name":"Special Events"},{"slug":"workshops","name":"Workshops"}],"price":"$15","ticket":{"url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-7/","from":"page","status":""},"blurb":"We are pleased to bring a beautiful Self-Care Series of intentional and meaningful collaboration to support the community. The Matthews Opera House, CAT Scratch Studios and Creative Explorations Nonprofit invite you to join us for restful sound meditations throughout the school year and into April.","image":{"w":1200,"h":630,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-300x158.png 300w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png 768w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-1024x538.png 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3.png 1200w"},"venue":null}],"facts":{"visit":[{"label":"Where","text":"614 Main St., Spearfish, SD 57783","maps":"https://www.google.com/maps/search/?api=1&query=The%20Matthews%20Opera%20House%2C%20614%20Main%20St%2C%20Spearfish%2C%20SD%2057783"},{"label":"Parking","text":"Anywhere in downtown Spearfish."},{"label":"Accessibility","text":"The theater is on the second floor, and there's an elevator."},{"label":"Seating","text":"283 seats: 168 on the main floor and 115 in the balcony.","link":{"text":"See the seating chart","href":"https://www.matthewsopera.com/box-office-and-ticketing/"}},{"label":"The bar","text":"Wine, beer, soda and water, before the show and at intermission."},{"label":"Box office","text":"Opens an hour before showtime."},{"label":"Open hours","text":"Monday to Friday, 10 A.M. to 5 P.M. You can buy tickets then, too."},{"label":"Phone","text":"(605) 642-7973","tel":"+16056427973"},{"label":"Lost your tickets?","text":"Call us and we'll resend them, or give us the buyer's name at the door the night of the show."}],"about":{"photo":{"w":2560,"h":1212,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938-768x364.jpg","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938-300x142.jpg 300w, https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938-768x364.jpg 768w, https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938-1024x485.jpg 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938-1536x727.jpg 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938-2048x970.jpg 2048w, https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938.jpg 2560w","alt":"Panoramic view of the Matthews auditorium: red walls, gilt boxes, the domed ceiling and the painted drop above the stage."},"title":"The crown jewel of Spearfish.","paragraphs":["Built in 1906, it still stands in its original place on Main Street, kept intact for more than a century.","Opera house, dance hall, movie theater, parachute depot, shooting gallery, and very nearly a set of apartments. The Matthews has been saved, restored, and reinvented by its community for more than a century.","Look up when you take your seat. Directly above the stage sits an original, untouched mural of William Shakespeare, flanked by the great actors Edwin Booth and Joseph Jefferson.","The Matthews Opera House & Arts Center was founded in 1989 to carry the building forward. It's secured for the arts through 2085."],"numbers":{"tag":"The House","title":"By the Numbers","items":[["283","seats in the historic theater"],["168","seats on the main floor"],["115","seats in the balcony"],["1906","the year the curtain first rose"]]},"more":{"text":"Read the full history","href":"https://www.matthewsopera.com/our-history/"}},"involved":{"title":"There is a place for you here","intro":"The Matthews runs on people. Artists who hang work on our walls, actors who step onto our stage, ushers who hand out programs on a Friday night, and vendors who fill City Park every July.","ways":[{"name":"Show your work","text":"Calls for artists, exhibits, and gallery opportunities throughout the year.","href":"https://www.matthewsopera.com/2026-art-opps/"},{"name":"Audition","text":"Step onto our stage. Auditions for our productions are open to the community, experience or not.","href":"https://www.matthewsopera.com/events/category/theater/auditions/","chip":"auditions"},{"name":"Volunteer","text":"Usher a show, help backstage, or lend a hand at an event. Volunteers keep our doors open.","href":"https://www.matthewsopera.com/volunteer/"},{"name":"Teach a workshop","text":"Lead a class in your craft. Workshops are paid, and we cover materials and do the marketing.","href":"https://www.matthewsopera.com/education-and-programs/"},{"name":"Become a vendor","text":"Bring your booth to Festival in the Park, our biggest weekend of the year.","href":"https://www.matthewsopera.com/vendors/"},{"name":"Work here","text":"When we have room for someone new, openings are posted here first.","href":"https://www.matthewsopera.com/careers/"}],"give":{"title":"Help us keep the arts alive in the heart of downtown Spearfish.","text":"Your support is what keeps the lights on and the season going.","button":"Give today","href":"https://app.getpulley.app/donate/thematthews/c/talent"},"annualPartners":[["Arts Visionaries",["Coeur Wharf","Sanford Underground Research Facility","Holiday Inn & Lucky’s 13 Pub","Black Hills Pioneer","KOTA TV"]],["Cultural Champions",["Monument Health","LPL Financial","Black Hills Energy"]],["Arts Advocates",["Leone’s Creamery","Killian’s Tavern"]]],"partners":[{"name":"Partner with us","text":"A partnership puts your business behind the shows, classes, and community nights we host all year, with recognition built in and Impact Credits to spend on what matters to you. A collaboration, not an ad buy.","href":"https://www.matthewsopera.com/partnerships/"},{"name":"Our annual partners","text":"Every partnership helps us produce community theater, host local artists, and keep our historic opera house thriving.","href":"https://www.matthewsopera.com/annual-partners/"}]},"footer":{"name":"The Matthews Opera House & Arts Center","nonprofit":"A 501(c)(3) nonprofit in Spearfish, South Dakota.","address":"614 Main St., Spearfish, SD 57783","phone":{"text":"(605) 642-7973","tel":"+16056427973"},"social":[{"label":"Instagram","href":"https://www.instagram.com/matthewsopera/"},{"label":"Facebook","href":"https://www.facebook.com/SpearfishArtsCenter"}],"site":"https://www.matthewsopera.com/"}}};
+window.GUIDE={"analytics":"https://matthews-guide-analytics.matthews-opera-house.workers.dev/count","built":"2026-12-30T01:07:12.520Z","feed":"https://www.matthewsopera.com/wp-json/tribe/events/v1/events","events":[{"id":8796,"key":"dakota-life-greetings-from-spearfish-community-screening","title":"Dakota Life: Greetings from Spearfish Community Screening","url":"https://www.matthewsopera.com/event/dakota-life-greetings-from-spearfish-community-screening/","start":1799370000000,"end":1799373600000,"from":{"key":"2027-01-07","y":2027,"m":1,"d":7,"H":18,"M":0},"to":{"key":"2027-01-07","y":2027,"m":1,"d":7,"H":19,"M":0},"allDay":false,"categories":[{"slug":"film","name":"Film"}],"price":"Free","ticket":{"url":"https://www.matthewsopera.com/event/dakota-life-greetings-from-spearfish-community-screening/","from":"page","status":""},"blurb":"See the Spearfish episode of SDPB’s Dakota Life a week before it airs. Free community screening with refreshments, Thursday, January 7, 6 p.m. Doors at 5:30.","image":{"w":1920,"h":1080,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/dakota-life-greetings-from-spearfish-1920x1080-1-768x432.png","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/dakota-life-greetings-from-spearfish-1920x1080-1-300x169.png 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/dakota-life-greetings-from-spearfish-1920x1080-1-768x432.png 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/dakota-life-greetings-from-spearfish-1920x1080-1-1024x576.png 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/dakota-life-greetings-from-spearfish-1920x1080-1-1536x864.png 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/dakota-life-greetings-from-spearfish-1920x1080-1.png 1920w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8703,"key":"jamuary-lena-marie-schiffer-and-the-house-of-sky","title":"JAMuary – Lena Marie Schiffer and The House of Sky","url":"https://www.matthewsopera.com/event/jamuary-lena-marie-schiffer-and-the-house-of-sky/","start":1799460000000,"end":1799469000000,"from":{"key":"2027-01-08","y":2027,"m":1,"d":8,"H":19,"M":0},"to":{"key":"2027-01-08","y":2027,"m":1,"d":8,"H":21,"M":30},"allDay":false,"categories":[{"slug":"music","name":"Music"}],"price":"$15 – $20","ticket":{"url":"https://www.eventbrite.com/e/jamuary-lena-marie-schiffer-and-the-house-of-sky-tickets-2005644106513?aff=guide","from":"website","status":""},"blurb":"Lena Marie Schiffer and The House of Sky play JAMuary at The Matthews on Friday, January 8. Doors at 6:30 PM, music from 7:00 to 9:30 PM, $15 advance / $20 door.","image":{"w":1920,"h":1080,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan08-lena-marie-schiffer-web-1920x1080-1-768x432.webp","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan08-lena-marie-schiffer-web-1920x1080-1-300x169.webp 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan08-lena-marie-schiffer-web-1920x1080-1-768x432.webp 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan08-lena-marie-schiffer-web-1920x1080-1-1024x576.webp 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan08-lena-marie-schiffer-web-1920x1080-1-1536x864.webp 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan08-lena-marie-schiffer-web-1920x1080-1.webp 1920w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8723,"key":"self-care-sunday-sound-bath-meditation-series-4","title":"Self-Care Sunday: Sound Bath Meditation Series","url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-4/","start":1799629200000,"end":1799632800000,"from":{"key":"2027-01-10","y":2027,"m":1,"d":10,"H":18,"M":0},"to":{"key":"2027-01-10","y":2027,"m":1,"d":10,"H":19,"M":0},"allDay":false,"categories":[{"slug":"special-events","name":"Special Events"},{"slug":"workshops","name":"Workshops"}],"price":"$15","ticket":{"url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-4/","from":"page","status":""},"blurb":"We are pleased to bring a beautiful Self-Care Series of intentional and meaningful collaboration to support the community. The Matthews Opera House, CAT Scratch Studios and Creative Explorations Nonprofit invite you to join us for restful sound meditations throughout the school year and into April.","image":{"w":1200,"h":630,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-300x158.png 300w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png 768w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-1024x538.png 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3.png 1200w"},"venue":null},{"id":8705,"key":"jamuary-betty-get-down-buckskin-cult","title":"JAMuary – Betty Get Down + Buckskin Cult","url":"https://www.matthewsopera.com/event/jamuary-betty-get-down-buckskin-cult/","start":1800064800000,"end":1800073800000,"from":{"key":"2027-01-15","y":2027,"m":1,"d":15,"H":19,"M":0},"to":{"key":"2027-01-15","y":2027,"m":1,"d":15,"H":21,"M":30},"allDay":false,"categories":[{"slug":"music","name":"Music"}],"price":"$15 – $20","ticket":{"url":"https://www.eventbrite.com/e/jamuary-betty-get-down-buckskin-cult-tickets-2005645162672?aff=guide","from":"website","status":""},"blurb":"Betty Get Down plays JAMuary at The Matthews on Friday, January 15, with Buckskin Cult opening. Doors at 6:30 PM, music from 7:00 to 9:30 PM, $15 advance / $20 door.","image":{"w":1920,"h":1080,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan15-betty-get-down-buckskin-cult-web-1920x1080-1-768x432.webp","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan15-betty-get-down-buckskin-cult-web-1920x1080-1-300x169.webp 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan15-betty-get-down-buckskin-cult-web-1920x1080-1-768x432.webp 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan15-betty-get-down-buckskin-cult-web-1920x1080-1-1024x576.webp 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan15-betty-get-down-buckskin-cult-web-1920x1080-1-1536x864.webp 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan15-betty-get-down-buckskin-cult-web-1920x1080-1.webp 1920w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8711,"key":"fulton-chamber-players-at-the-matthews","title":"Fulton Chamber Players at The Matthews","url":"https://www.matthewsopera.com/event/fulton-chamber-players-at-the-matthews/","start":1800151200000,"end":1800158400000,"from":{"key":"2027-01-16","y":2027,"m":1,"d":16,"H":19,"M":0},"to":{"key":"2027-01-16","y":2027,"m":1,"d":16,"H":21,"M":0},"allDay":false,"categories":[{"slug":"music","name":"Music"}],"price":"$35","ticket":{"url":"https://www.eventbrite.com/e/fulton-chamber-players-at-the-matthews-tickets-2005731561092?aff=guide","from":"website","status":""},"blurb":"An evening of violin and piano with Addison Teng and AiTong Zhang. Saturday, January 16, 2027. Doors at 6:30 PM, concert from 7:00 to 9:00 PM. Tickets $35.","image":{"w":2400,"h":1350,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1-768x432.png","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1-300x169.png 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1-768x432.png 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1-1024x576.png 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1-1536x864.png 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1-2048x1152.png 2048w, https://www.matthewsopera.com/wp-content/uploads/2026/12/fulton-chamber-players-2027-01-16-web-2400x1350-1.png 2400w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8808,"key":"backcountry-film-festival-soup-feed-2027","title":"Backcountry Film Festival & Soup Feed","url":"https://www.matthewsopera.com/event/backcountry-film-festival-soup-feed-2027/","start":1800576000000,"end":1800586800000,"from":{"key":"2027-01-21","y":2027,"m":1,"d":21,"H":17,"M":0},"to":{"key":"2027-01-21","y":2027,"m":1,"d":21,"H":20,"M":0},"allDay":false,"categories":[{"slug":"film","name":"Film"}],"price":"$10 – $20","ticket":{"url":"https://www.eventbrite.com/e/backcountry-film-festival-soup-feed-tickets-2007771128493?aff=guide","from":"website","status":""},"blurb":"Hosted by Chinook Days and The Matthews with Winter Wildlands Alliance. Thu, Jan 21, 2027: 5 PM happy hour and unlimited soup, 6 PM films. $20 GA, $10 kids 12 and under.","image":{"w":2400,"h":1350,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1-768x432.jpg","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1-300x169.jpg 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1-768x432.jpg 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1-1024x576.jpg 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1-1536x864.jpg 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1-2048x1152.jpg 2048w, https://www.matthewsopera.com/wp-content/uploads/2026/12/2027-01-21_backcountry-film-fest_website-header-2400x1350-1.jpg 2400w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8707,"key":"jamuary-cousin-curtiss","title":"JAMuary – Cousin Curtiss","url":"https://www.matthewsopera.com/event/jamuary-cousin-curtiss/","start":1800669600000,"end":1800678600000,"from":{"key":"2027-01-22","y":2027,"m":1,"d":22,"H":19,"M":0},"to":{"key":"2027-01-22","y":2027,"m":1,"d":22,"H":21,"M":30},"allDay":false,"categories":[{"slug":"music","name":"Music"}],"price":"$15 – $20","ticket":{"url":"https://www.eventbrite.com/e/jamuary-cousin-curtiss-tickets-2005645225861?aff=guide","from":"website","status":""},"blurb":"Cousin Curtiss plays JAMuary at The Matthews on Friday, January 22, on acoustic guitar, harmonica, and kick drum. Doors at 6:30 PM, music from 7:00 to 9:30 PM, $15 advance / $20 door.","image":{"w":1920,"h":1080,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan22-cousin-curtiss-web-1920x1080-1-768x432.webp","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan22-cousin-curtiss-web-1920x1080-1-300x169.webp 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan22-cousin-curtiss-web-1920x1080-1-768x432.webp 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan22-cousin-curtiss-web-1920x1080-1-1024x576.webp 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan22-cousin-curtiss-web-1920x1080-1-1536x864.webp 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan22-cousin-curtiss-web-1920x1080-1.webp 1920w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8709,"key":"jamuary-stillhouse-junkies","title":"JAMuary – Stillhouse Junkies","url":"https://www.matthewsopera.com/event/jamuary-stillhouse-junkies/","start":1801274400000,"end":1801283400000,"from":{"key":"2027-01-29","y":2027,"m":1,"d":29,"H":19,"M":0},"to":{"key":"2027-01-29","y":2027,"m":1,"d":29,"H":21,"M":30},"allDay":false,"categories":[{"slug":"music","name":"Music"}],"price":"$15 – $20","ticket":{"url":"https://www.eventbrite.com/e/jamuary-stillhouse-junkies-tickets-2005645260966?aff=guide","from":"website","status":""},"blurb":"Stillhouse Junkies play JAMuary at The Matthews on Friday, January 29. Doors at 6:30 PM, music from 7:00 to 9:30 PM, $15 advance / $20 door.","image":{"w":1920,"h":1080,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan29-stillhouse-junkies-web-1920x1080-1-768x432.webp","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan29-stillhouse-junkies-web-1920x1080-1-300x169.webp 300w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan29-stillhouse-junkies-web-1920x1080-1-768x432.webp 768w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan29-stillhouse-junkies-web-1920x1080-1-1024x576.webp 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan29-stillhouse-junkies-web-1920x1080-1-1536x864.webp 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/12/jamuary-2027-jan29-stillhouse-junkies-web-1920x1080-1.webp 1920w"},"venue":{"name":"The Matthews Opera House – Theatre","address":"614 Main St","city":"Spearfish","zip":"57783"}},{"id":8725,"key":"self-care-sunday-sound-bath-meditation-series-5","title":"Self-Care Sunday: Sound Bath Meditation Series","url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-5/","start":1802653200000,"end":1802656800000,"from":{"key":"2027-02-14","y":2027,"m":2,"d":14,"H":18,"M":0},"to":{"key":"2027-02-14","y":2027,"m":2,"d":14,"H":19,"M":0},"allDay":false,"categories":[{"slug":"special-events","name":"Special Events"},{"slug":"workshops","name":"Workshops"}],"price":"$15","ticket":{"url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-5/","from":"page","status":""},"blurb":"We are pleased to bring a beautiful Self-Care Series of intentional and meaningful collaboration to support the community. The Matthews Opera House, CAT Scratch Studios and Creative Explorations Nonprofit invite you to join us for restful sound meditations throughout the school year and into April.","image":{"w":1200,"h":630,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-300x158.png 300w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png 768w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-1024x538.png 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3.png 1200w"},"venue":null},{"id":8727,"key":"self-care-sunday-sound-bath-meditation-series-6","title":"Self-Care Sunday: Sound Bath Meditation Series","url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-6/","start":1805068800000,"end":1805072400000,"from":{"key":"2027-03-14","y":2027,"m":3,"d":14,"H":18,"M":0},"to":{"key":"2027-03-14","y":2027,"m":3,"d":14,"H":19,"M":0},"allDay":false,"categories":[{"slug":"special-events","name":"Special Events"},{"slug":"workshops","name":"Workshops"}],"price":"$15","ticket":{"url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-6/","from":"page","status":""},"blurb":"We are pleased to bring a beautiful Self-Care Series of intentional and meaningful collaboration to support the community. The Matthews Opera House, CAT Scratch Studios and Creative Explorations Nonprofit invite you to join us for restful sound meditations throughout the school year and into April.","image":{"w":1200,"h":630,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-300x158.png 300w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png 768w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-1024x538.png 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3.png 1200w"},"venue":null},{"id":8729,"key":"self-care-sunday-sound-bath-meditation-series-7","title":"Self-Care Sunday: Sound Bath Meditation Series","url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-7/","start":1807488000000,"end":1807491600000,"from":{"key":"2027-04-11","y":2027,"m":4,"d":11,"H":18,"M":0},"to":{"key":"2027-04-11","y":2027,"m":4,"d":11,"H":19,"M":0},"allDay":false,"categories":[{"slug":"special-events","name":"Special Events"},{"slug":"workshops","name":"Workshops"}],"price":"$15","ticket":{"url":"https://www.matthewsopera.com/event/self-care-sunday-sound-bath-meditation-series-7/","from":"page","status":""},"blurb":"We are pleased to bring a beautiful Self-Care Series of intentional and meaningful collaboration to support the community. The Matthews Opera House, CAT Scratch Studios and Creative Explorations Nonprofit invite you to join us for restful sound meditations throughout the school year and into April.","image":{"w":1200,"h":630,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-300x158.png 300w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-768x403.png 768w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3-1024x538.png 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/09/Green-and-White-Minimalist-Aesthetic-Sunday-Worship-Facebook-Post-3.png 1200w"},"venue":null}],"facts":{"visit":[{"label":"Where","text":"614 Main St., Spearfish, SD 57783","maps":"https://www.google.com/maps/search/?api=1&query=The%20Matthews%20Opera%20House%2C%20614%20Main%20St%2C%20Spearfish%2C%20SD%2057783"},{"label":"Parking","text":"Anywhere in downtown Spearfish."},{"label":"Accessibility","text":"The theater is on the second floor, and there's an elevator."},{"label":"Seating","text":"283 seats: 168 on the main floor and 115 in the balcony.","link":{"text":"See the seating chart","href":"https://www.matthewsopera.com/box-office-and-ticketing/"}},{"label":"The bar","text":"Wine, beer, soda and water, before the show and at intermission."},{"label":"Box office","text":"Opens an hour before showtime."},{"label":"Open hours","text":"Monday to Friday, 10 A.M. to 5 P.M. You can buy tickets then, too."},{"label":"Phone","text":"(605) 642-7973","tel":"+16056427973"},{"label":"Lost your tickets?","text":"Call us and we'll resend them, or give us the buyer's name at the door the night of the show."}],"about":{"photo":{"w":2560,"h":1212,"src":"https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938-768x364.jpg","srcset":"https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938-300x142.jpg 300w, https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938-768x364.jpg 768w, https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938-1024x485.jpg 1024w, https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938-1536x727.jpg 1536w, https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938-2048x970.jpg 2048w, https://www.matthewsopera.com/wp-content/uploads/2026/07/untitled-52-Pano-scaled-e1782911586938.jpg 2560w","alt":"Panoramic view of the Matthews auditorium: red walls, gilt boxes, the domed ceiling and the painted drop above the stage."},"title":"The crown jewel of Spearfish.","paragraphs":["Built in 1906, it still stands in its original place on Main Street, kept intact for more than a century.","Opera house, dance hall, movie theater, parachute depot, shooting gallery, and very nearly a set of apartments. The Matthews has been saved, restored, and reinvented by its community for more than a century.","Look up when you take your seat. Directly above the stage sits an original, untouched mural of William Shakespeare, flanked by the great actors Edwin Booth and Joseph Jefferson.","The Matthews Opera House & Arts Center was founded in 1989 to carry the building forward. It's secured for the arts through 2085."],"numbers":{"tag":"The House","title":"By the Numbers","items":[["283","seats in the historic theater"],["168","seats on the main floor"],["115","seats in the balcony"],["1906","the year the curtain first rose"]]},"more":{"text":"Read the full history","href":"https://www.matthewsopera.com/our-history/"}},"involved":{"title":"There is a place for you here","intro":"The Matthews runs on people. Artists who hang work on our walls, actors who step onto our stage, ushers who hand out programs on a Friday night, and vendors who fill City Park every July.","ways":[{"name":"Show your work","text":"Calls for artists, exhibits, and gallery opportunities throughout the year.","href":"https://www.matthewsopera.com/2026-art-opps/"},{"name":"Audition","text":"Step onto our stage. Auditions for our productions are open to the community, experience or not.","href":"https://www.matthewsopera.com/events/category/theater/auditions/","chip":"auditions"},{"name":"Volunteer","text":"Usher a show, help backstage, or lend a hand at an event. Volunteers keep our doors open.","href":"https://www.matthewsopera.com/volunteer/"},{"name":"Teach a workshop","text":"Lead a class in your craft. Workshops are paid, and we cover materials and do the marketing.","href":"https://www.matthewsopera.com/education-and-programs/"},{"name":"Become a vendor","text":"Bring your booth to Festival in the Park, our biggest weekend of the year.","href":"https://www.matthewsopera.com/vendors/"},{"name":"Work here","text":"When we have room for someone new, openings are posted here first.","href":"https://www.matthewsopera.com/careers/"}],"give":{"title":"Help us keep the arts alive in the heart of downtown Spearfish.","text":"Your support is what keeps the lights on and the season going.","button":"Give today","href":"https://app.getpulley.app/donate/thematthews/c/talent"},"annualPartners":[["Arts Visionaries",["Coeur Wharf","Sanford Underground Research Facility","Holiday Inn & Lucky’s 13 Pub","Black Hills Pioneer","KOTA TV"]],["Cultural Champions",["Monument Health","LPL Financial","Black Hills Energy"]],["Arts Advocates",["Leone’s Creamery","Killian’s Tavern"]]],"partners":[{"name":"Partner with us","text":"A partnership puts your business behind the shows, classes, and community nights we host all year, with recognition built in and Impact Credits to spend on what matters to you. A collaboration, not an ad buy.","href":"https://www.matthewsopera.com/partnerships/"},{"name":"Our annual partners","text":"Every partnership helps us produce community theater, host local artists, and keep our historic opera house thriving.","href":"https://www.matthewsopera.com/annual-partners/"}]},"footer":{"name":"The Matthews Opera House & Arts Center","nonprofit":"A 501(c)(3) nonprofit in Spearfish, South Dakota.","address":"614 Main St., Spearfish, SD 57783","phone":{"text":"(605) 642-7973","tel":"+16056427973"},"social":[{"label":"Instagram","href":"https://www.instagram.com/matthewsopera/"},{"label":"Facebook","href":"https://www.facebook.com/SpearfishArtsCenter"}],"site":"https://www.matthewsopera.com/"}}};
 </script>
 <script>
 (() => {
@@ -2150,6 +2177,160 @@ function finishedTonight(t) {
     .sort((a,b) => b.end - a.end);
 }
 
+// Inlined with the Guide. Only the director's print dialog loads the QR encoder.
+let visitProgress=null, pendingVisit=null, visitError="", scanToken="";
+const scanKey="matthews-guide.pending-visit.v1";
+const visitDate=e=>longDate({...zoned(e.start),key:dayKey(e.start)},-1);
+const categoryName=id=>passportTypes.find(([key])=>key===id)?.[1]||id;
+const scanExpired="This sign is no longer active. Please ask the front desk for the current sign.";
+function forgetScan() {
+  if (store.get(scanKey)[0]===scanToken) store.set([],scanKey);
+  scanToken="";
+  pendingVisit=null;
+  visitError="";
+}
+function readScan() {
+  if (PINNED) return;
+  const found=/^#stamp\/([a-f0-9]{32})$/.exec(location.hash);
+  if (found) {
+    scanToken=found[1];
+    store.set([scanToken,Date.now()+15*60000],scanKey);
+    history.replaceState(null,"","#membership");
+  } else if (location.hash==="#membership") {
+    const [token,expires]=store.get(scanKey);
+    if (expires>Date.now() && /^[a-f0-9]{32}$/.test(token)) scanToken=token;
+    else if (token) store.set([],scanKey);
+  }
+}
+async function lookupVisit() {
+  const code=scanToken;
+  pendingVisit=null;
+  visitError="";
+  if (!code) return;
+  try {
+    const data=await memberFetch({action:"preview",code});
+    if (code===scanToken) pendingVisit=data.sign;
+  } catch (err) {
+    if (code!==scanToken) return;
+    visitError=err.message==="early"?"Check-in opens 90 minutes before the event. Scan again then.":
+      err.message==="closed"?scanExpired:"Couldn’t load the event. Check your connection and scan again.";
+  }
+}
+function visitPrompt() {
+  if (visitError) return '<p role="alert">'+esc(visitError)+'</p>';
+  if (!pendingVisit) return "";
+  return `<div class="visit-prompt"><p class="label">Passport check-in · ${esc(categoryName(pendingVisit.category))}</p>
+    <h4 class="title">${esc(pendingVisit.title)}</h4><p>${esc(visitDate(pendingVisit))}</p>
+    ${memberEmail?'<button class="readon" type="button" data-member="checkin">Collect my stamp</button>':
+      '<p>Sign in below, then tap “Collect my stamp” to save this visit.</p>'}
+    <button class="line" type="button" data-member="dismiss">Cancel</button></div>`;
+}
+function visitSummary() {
+  if (!visitProgress) return "";
+  const {history,year,categories,eligible,canPrint}=visitProgress;
+  const needed=passportTypes.filter(([id])=>!categories.includes(id)).map(([,name])=>name);
+  return `<div class="visit-progress"><h4 class="label">${year} challenge · ${categories.length} of 5 categories</h4>
+    <p>${eligible?"All five collected! Your Passport is complete.":history.length && categories.length?
+      "Still to try: "+needed.join(", ")+".":"Scan the Passport sign inside each event to collect all five categories this year."}</p>
+    <p class="row-meta">Only event check-ins count toward the annual challenge. Your personal stamps and memories stay in your collection.</p>
+    ${history.length?`<details><summary>Event check-ins (${history.length})</summary><ul>${history.map(e=>
+      `<li><strong>${esc(e.title)}</strong><br><span class="row-meta">${esc(visitDate(e))} · ${esc(categoryName(e.category))}</span></li>`).join("")}</ul></details>`:""}
+    ${canPrint?'<button type="button" class="line" data-member="poster">Print a lobby sign</button>':""}</div>`;
+}
+function animatePersonal(id) {
+  const mark=$(".stamp[data-stamp='"+id+"'] .stamp-mark");
+  if (mark?.animate && !reduceMotion()) mark.animate([
+    {transform:"scale(1.32) rotate(-12deg)"},{transform:"scale(.92) rotate(-5deg)"},{transform:"scale(1)"}
+  ],{duration:390,easing:"ease-out"});
+}
+function celebrateVisit(event,complete) {
+  const host=$("#stamp-celebration");
+  const mark=$(".stamp[data-stamp='"+event.category+"'] .stamp-mark");
+  if (!mark) return;
+  host.replaceChildren(mark.cloneNode(true));
+  const title=document.createElement("strong");
+  title.textContent=complete?"All five collected!":categoryName(event.category)+" stamp collected!";
+  const note=document.createElement("span");
+  note.textContent=event.title;
+  host.append(title,note);
+  host.hidden=false;
+  clearTimeout(host.timer);
+  host.timer=setTimeout(()=>{host.hidden=true;host.replaceChildren();},3000);
+  if (reduceMotion() || !host.animate) return;
+  host.firstElementChild.animate([
+    {transform:"translateY(-34px) scale(1.6) rotate(-18deg)",opacity:0},
+    {transform:"scale(.89) rotate(-7deg)",opacity:1,offset:.5},
+    {transform:"scale(1.06) rotate(-4deg)",offset:.74},
+    {transform:"scale(1) rotate(0)"}
+  ],{duration:510,easing:"ease-out"});
+  for (let i=0;i<24;i++) {
+    const piece=document.createElement("i");
+    const a=i*Math.PI/12, r=68+(i%5)*12;
+    host.append(piece);
+    piece.animate([{opacity:0,transform:"translate(0,0)"},{opacity:1,offset:.12},
+      {opacity:0,transform:"translate("+Math.round(Math.cos(a)*r)+"px,"+Math.round(Math.sin(a)*r+25)+"px) rotate("+(i*53)+"deg)"}],
+      {duration:750+i%4*70,delay:205,fill:"both",easing:"ease-out"});
+  }
+}
+
+const poster=$("#visit-poster");
+function openPoster() {
+  if (!visitProgress?.canPrint) return;
+  const shows=events.filter(e=>e.end+3600000>now() && !e.categories.some(c=>[PRIVATE_CATEGORY,"auditions","audition"].includes(c.slug)));
+  poster.innerHTML=`<form method="dialog"><button class="line">Close</button></form>
+    <section><h3 class="title">Passport lobby sign</h3>
+    <p>Choose a program presented by The Matthews. Leave out rentals and events presented only by others.</p>
+    <label>Performance<select id="poster-event">${shows.map((e,i)=>`<option value="${i}">${esc(whenShort(e))} · ${esc(e.title)}</option>`).join("")}</select></label>
+    <label>Stamp<select id="poster-category"><option value="">Choose a category</option>${passportTypes.map(([id,name])=>`<option value="${id}">${name}</option>`).join("")}</select></label>
+    <p class="row-meta">Previewing the first sign locks the category for this performance. Check-in opens 90 minutes before showtime and closes one hour after the event ends.</p>
+    <button class="readon" type="button" id="poster-create" ${shows.length?"":"disabled"}>Preview sign</button>
+    <p role="status">${shows.length?"":"No upcoming events."}</p></section>
+    <article hidden></article>
+    <div class="actions-2" hidden><button class="readon" type="button" id="poster-print">Print sign</button>
+    <button class="line" type="button" id="poster-rotate">Replace code</button></div>`;
+  const create=$("#poster-create"),choose=$("#poster-event"),category=$("#poster-category"),article=$("article",poster),
+    actions=$(".actions-2",poster),status=$('[role="status"]',poster);
+  const reset=()=>{article.hidden=actions.hidden=true;article.replaceChildren();status.textContent="";};
+  choose.onchange=()=>{
+    reset();
+    const e=shows[choose.value];
+    category.value=passportTypes.find(([, ,tags])=>e.categories.some(c=>tags.includes(c.slug)))?.[0]||"";
+  };
+  category.onchange=reset;
+  if (shows.length) choose.onchange();
+  async function generate(action) {
+    const e=shows[choose.value];
+    if (!e || !category.value) {status.textContent="Choose a category first.";return;}
+    if (action==="rotate" && !confirm("Replace this code? Previously printed signs for this event will stop working.")) return;
+    reset();
+    choose.disabled=category.disabled=create.disabled=true;
+    status.textContent="Preparing your sign…";
+    try {
+      const {default:encode}=await import("./passport-qr.js");
+      const {sign}=await memberFetch({action,session:memberSession,event:e.key,start:e.start,category:category.value});
+      const qr=encode(0,"Q");
+      qr.addData("https://guide.matthewsopera.com/#stamp/"+sign.code);
+      qr.make();
+      article.innerHTML=`<p class="label">The Matthews Passport</p><h2>Collect your ${esc(categoryName(sign.category).toLowerCase())} stamp</h2>
+        <h3>${esc(sign.title)}</h3><p>${esc(visitDate(sign))} · ${esc(timeRange(zoned(sign.start),zoned(sign.end)))}</p>
+        ${qr.createSvgTag(8,32)}
+        <strong>Scan with your phone’s camera.</strong>
+        <p>Sign in or join for free, then tap “Collect my stamp.”</p>`;
+      article.hidden=actions.hidden=false;
+      status.textContent="Display inside the venue only. Anyone with this code can check in during the event window.";
+    } catch(err) {
+      status.textContent=err.message==="conflict"?"Use the original "+categoryName(err.category)+" category and scheduled time for this sign.":
+        err.message==="listing"?"This event has changed or ended. Refresh the Guide.":
+        err.message==="expired"?"Sign in again to print a sign.":"Couldn’t prepare the sign. Try again.";
+    } finally {choose.disabled=category.disabled=create.disabled=false;}
+  }
+  $("#poster-create").onclick=()=>generate("sign");
+  $("#poster-rotate").onclick=()=>generate("rotate");
+  $("#poster-print").onclick=()=>window.print();
+  poster.showModal();
+}
+poster.addEventListener("close",()=>poster.replaceChildren());
+
 // Membership is optional. Never write account data into the guest collections.
 const memberBox = $("#membership");
 const challengeKey = "matthews-guide.sign-in.v1";
@@ -2163,6 +2344,7 @@ function takePassportLink() {
   history.replaceState(null,"","#membership");
 }
 takePassportLink();
+readScan();
 
 function challengeForBrowser() {
   const [key,expires]=store.get(challengeKey);
@@ -2188,8 +2370,8 @@ function memberPanel(message="",open=false) {
     const names=choices.map(c=>c.kind==="memory"?programs.get(c.item.split("|")[0]).title:passportTypes.find(([id])=>c.item===id)[1]);
     content=`<h4 class="label">Your membership</h4>
       <p>Signed in as <strong>${esc(memberEmail)}</strong></p>
-      <p><a href="#memories">Attendance history (${memories.size}) →</a> · <a href="#archive">Add a past show</a></p>
-      <p class="row-meta">“I was there” adds a program to your history. Stamps you add by hand count toward your five without adding a show.</p>
+      ${visitSummary()}
+      <p><a href="#memories">Personal memories (${memories.size}) →</a> · <a href="#archive">Add a past show</a></p>
       ${choices.length?`<details><summary>Bring in progress from this browser</summary>
         <p>Only add your own experiences. The original stays in this browser after sign-out.</p>
         <ul>${names.map(n=>"<li>"+esc(n)+"</li>").join("")}</ul>${button("import","Add to my account")}</details>`:""}
@@ -2205,14 +2387,14 @@ function memberPanel(message="",open=false) {
       <button class="readon">Sign in</button>${button("cancel","Start over")}</div></form>`;
   } else {
     content=`${pendingPin?'<p>Enter the code from your email in the browser where you requested it, or request a new link here.</p>':""}
-      <details ${open?"open":""}><summary>Join or sign in to save your Passport</summary>
+      <details ${open||pendingVisit?"open":""}><summary>Join or sign in to save your Passport</summary>
       <p>Keep your stamps and show history across devices. You can still use the Guide without joining.</p>
-      <p class="row-meta">When you sign in, The Matthews stores your email, stamps and shows you mark until you delete your account. Resend delivers the sign-in email. No marketing signup. Sign out on shared devices.</p>
+      <p class="row-meta">When you sign in, The Matthews stores your email, stamps, event check-ins and shows you mark until you delete your account. Resend delivers the sign-in email. No marketing signup. Sign out on shared devices.</p>
       <form data-step="request"><label for="pass-email">Email address</label>
       <div class="actions-2"><input id="pass-email" type="email" autocomplete="email" required maxlength="254">
       <button class="readon">Email me a link</button></div></form></details>`;
   }
-  memberBox.innerHTML=content+'<p role="status" class="row-meta">'+esc(message)+'</p>';
+  memberBox.innerHTML=visitPrompt()+content+'<p role="status" class="row-meta">'+esc(message)+'</p>';
 }
 function leaveAccount() {
   if (guestCopy) {
@@ -2222,6 +2404,9 @@ function leaveAccount() {
     temporaryStamps=guestCopy.temporaryStamps;
   }
   guestCopy=null;
+  visitProgress=null;
+  if (poster.open) poster.close();
+  $("#stamp-celebration").hidden=true;
   memberSession=memberEmail=selectedStamp=reviewFavorite="";
   reviewYear=undefined;
   try { sessionStorage.removeItem(sessionKey); } catch {}
@@ -2234,7 +2419,7 @@ async function memberFetch(body) {
     ...(body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{})
   });
   const data=await response.json();
-  if (!response.ok || data.error) throw new Error(data.error||"offline");
+  if (!response.ok || data.error) throw Object.assign(new Error(data.error||"offline"),{category:data.category});
   return data;
 }
 async function memberAction(action,fields={}) {
@@ -2253,6 +2438,7 @@ async function memberAction(action,fields={}) {
       return;
     }
     if (action==="logout" || action==="delete") {
+      forgetScan();
       leaveAccount();
       memberPanel(action==="delete"?"Your account was deleted.":"Signed out. Showing this browser’s own progress.");
       return;
@@ -2264,19 +2450,40 @@ async function memberAction(action,fields={}) {
       store.set([],challengeKey);
     }
     if (!guestCopy) guestCopy={history:memories,stamps:manualStamps,temporaryMemories,temporaryStamps};
-    const changed=!memberEmail || data.memory.length!==memories.size || data.memory.some(id=>!memories.has(id)) ||
+    const wasComplete=visitProgress?.eligible;
+    const changed=!memberEmail || JSON.stringify(visitProgress)!==JSON.stringify(data.visits) || data.memory.length!==memories.size || data.memory.some(id=>!memories.has(id)) ||
       data.stamp.length!==manualStamps.size || data.stamp.some(id=>!manualStamps.has(id));
+    visitProgress=data.visits;
+    if (data.checked) {
+      selectedStamp=data.checked.category;
+      forgetScan();
+    }
     memberEmail=data.email;
     memories=new Set(data.memory);
     manualStamps=new Set(data.stamp);
     temporaryStamps=temporaryMemories=false;
-    if (changed) renderMemories();
+    if (changed || data.checked) renderMemories();
+    if (data.checked) {
+      memberPanel((data.already?"Already checked in for ":"Checked in for ")+data.checked.title+".");
+      memberBox.scrollIntoView({block:"start"});
+      if (!data.already) celebrateVisit(data.checked,visitProgress.eligible && !wasComplete);
+      return;
+    }
     memberPanel(action==="change"?"Saved to your Passport.":"Up to date.");
-    if (action==="change") toast("Saved to your Passport");
+    if (action==="change") {
+      toast("Saved to your Passport");
+      const added=fields.changes.length===1 && fields.changes[0];
+      if (added && added.kind==="stamp" && added.add) animatePersonal(added.item);
+    }
   } catch (err) {
     if (action==="logout" || err.message==="expired") {
       leaveAccount();
       memberPanel(action==="logout"?"Signed out here. Couldn’t revoke the server session.":"Session expired. Sign in again.");
+      return;
+    }
+    if (action==="checkin" && ["closed","early"].includes(err.message)) {
+      forgetScan();
+      memberPanel(err.message==="early"?"Check-in hasn’t opened yet.":scanExpired);
       return;
     }
     const msg=err.message==="limit"?"Please wait before requesting another email.":
@@ -2305,6 +2512,9 @@ memberBox.addEventListener("submit",ev=>{
 memberBox.addEventListener("click",ev=>{
   const action=ev.target.closest("[data-member]")?.dataset.member;
   if (!action || memberBusy) return;
+  if (action==="poster") return openPoster();
+  if (action==="dismiss") {forgetScan();return memberPanel();}
+  if (action==="checkin") return memberAction("checkin",{code:scanToken});
   if (action==="cancel") {
     pendingPin="";
     store.set([],challengeKey);
@@ -2317,21 +2527,30 @@ memberBox.addEventListener("click",ev=>{
 async function startMembership() {
   if (!syncEnabled) return;
   try { memberSession=sessionStorage.getItem(sessionKey)||""; } catch {}
+  if (scanToken) await lookupVisit();
   if (memberSession) {
     memberPanel();
     await memberAction("read");
   } else {
-    try { memberReady=(await memberFetch()).ready; } catch { return; }
-    if (!memberReady) return;
+    try { memberReady=(await memberFetch()).ready; } catch {}
+    if (!memberReady) {
+      if (scanToken) {
+        memberBox.hidden=false;
+        memberBox.textContent="Check-in is unavailable. Check your connection and scan the sign again.";
+      }
+      return;
+    }
     memberPanel();
   }
   if (location.hash==="#membership") memberBox.scrollIntoView();
   document.addEventListener("visibilitychange",()=>{
     if (!document.hidden && memberEmail && !memberBusy) memberAction("read");
   });
-  window.addEventListener("hashchange",()=>{
-    if (!location.hash.startsWith("#passport-login-")) return;
+  window.addEventListener("hashchange",async()=>{
+    if (!location.hash.startsWith("#passport-login-") && !location.hash.startsWith("#stamp/")) return;
     takePassportLink();
+    readScan();
+    await lookupVisit();
     memberPanel();
     memberBox.scrollIntoView();
   });
@@ -2450,15 +2669,16 @@ let selectedStamp = "", temporaryStamps = false;
 function renderPassport() {
   const root = $("#passport-view");
   const past = [...programs.keys()].map(archivedProgram).filter(Boolean);
-  const {stamps,pick,count} = passportState(past,memories,manualStamps,events,now(),soldOutShow);
+  const {stamps,pick,count} = passportState(past,memories,new Set([...manualStamps,...(visitProgress?.history||[]).map(v=>v.category)]),events,now(),soldOutShow);
   const currentStamp = stamps.find(s=>s.id===selectedStamp) || pick || stamps[0];
   const {id,name,idea,earned,memory,next} = currentStamp;
-  const progress = count===stamps.length ? "All five stamps collected!" : count+" of "+stamps.length+" stamps";
+  const progress = count===stamps.length ? "All five personal stamps collected!" : count+" of "+stamps.length+" stamps";
   const buttons = stamps.map(s=>`<button type="button" data-stamp="${s.id}" class="stamp${s.earned?" earned":""}"
     aria-pressed="${s===currentStamp}" aria-controls="stamp-panel" aria-label="${s.name}, ${s.earned?"collected":"not collected"}">
     <span class="stamp-mark"><svg aria-hidden="true" viewBox="0 0 48 48" width="42" height="42"><path d="${s.path}"/></svg>
     ${s.earned?'<span aria-hidden="true">✓</span>':""}</span><span>${s.name}</span></button>`).join("");
-  const action = memory ? `<p>Collected through <a href="#program/${esc(memory.key)}">${esc(memory.title)}</a> in <a href="#memories">My Matthews Memories</a>.</p>` :
+  const scanned=visitProgress?.history.find(v=>v.category===id);
+  const action = scanned ? `<p>Checked in at <strong>${esc(scanned.title)}</strong> · ${esc(visitDate(scanned))}</p>` : memory ? `<p>Collected through <a href="#program/${esc(memory.key)}">${esc(memory.title)}</a> in <a href="#memories">My Matthews Memories</a>.</p>` :
     `<p>${earned?"You marked this experience in your Passport.":idea}</p>
       <button type="button" class="line" data-claim="${id}">${earned?"Remove stamp":"I’ve done this"}</button>`;
   const listing = next ? `<a class="stamp-next" href="#e/${esc(next.key)}" data-open="${esc(next.key)}">
@@ -2467,6 +2687,7 @@ function renderPassport() {
   const content = `<div class="passport-head"><h3 class="title" id="passport-title" tabindex="-1">The Matthews Passport</h3>
     <span class="label" role="status">${progress}</span></div>
     <p>Try all five at The Matthews. Choose a stamp to find an event or mark something you’ve already done.</p>
+    <p class="row-meta">At an event? Scan the lobby sign with your phone’s camera to add a check-in to your Passport.</p>
     <div class="stamps" role="group" aria-label="Passport stamps">${buttons}</div>
     <div id="stamp-panel">
       <h4 class="label">${name}${earned?" · Collected":""}</h4>
@@ -2503,6 +2724,7 @@ $("#passport-view").addEventListener("click",ev=>{
   else manualStamps.delete(claim);
   temporaryStamps=!store.set([...manualStamps],stampStore);
   renderPassport();
+  if (add) animatePersonal(claim);
   toast(temporaryStamps?"Changes last for this visit only":add?"Stamp collected":"Stamp removed");
 });
 window.addEventListener("storage",ev=>{
